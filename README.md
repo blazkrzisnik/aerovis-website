@@ -6,8 +6,8 @@ Statična stran, brez posebnega strežnika. Ob potisku na `master` jo objavi Ver
 - `src/scene.js` – 3D-prikaz različice 2.0 (three.js); zgrajena datoteka je `js/scene.js`
 - `model/aerovis-2.glb` – sestavljen 3D-model iz Fusionovega sestava »asembly aerovis«; lijak in pokrov sta iz datotek STL »aerovis 3.0«, ventilator je ilustracija, črna vstopna mreža pa nastane v `src/scene.js`
 - `SLIKE/2.0` – renderji različice 2.0, `SLIKE/1.0` – pomanjšane slike različice 1.0
-- `video/aerovis-1.0.mp4` – prva različica v akciji
-- `video/aerovis-2.0.mp4` – promo video različice 2.0 (3D-prikaz)
+- `video/aerovis-1.0.mp4` – prva različica v akciji (trenutno ni na strani)
+- `video/aerovis-2.0.mp4` – promo video različice 2.0 v razdelku »2.0 v akciji« (3D-prikaz); `-720` je manjša različica za telefone
 - Model avta v promo videu in na slikah iz njega: »Car Concept«, Eric Chadwick / DGG, CC BY 4.0, prebarvan. Navedba mora ostati na strani.
 
 Po spremembi `src/scene.js`:

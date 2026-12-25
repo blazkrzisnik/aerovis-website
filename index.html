@@ -112,22 +112,6 @@
   </div>
 </section>
 
-<!-- Promo video 2.0 -->
-<section class="promo" id="promo">
-  <div class="promo-head">
-    <h2 class="lang sl">2.0 na videu</h2><h2 class="lang en">2.0 on film</h2>
-    <p class="lang sl">38 sekund od prižiga do zraka, ki steče čez avto.</p><p class="lang en">38 seconds, from switching on to air flowing over the car.</p>
-  </div>
-  <div class="promo-frame" id="promoFrame">
-    <video id="promoVideo" playsinline preload="none" poster="video/aerovis-2.0.webp" width="1920" height="1080" aria-label="Predstavitveni video AEROVIS 2.0 / AEROVIS 2.0 promo video">
-      <source src="video/aerovis-2.0.mp4" type="video/mp4">
-    </video>
-    <button class="promo-btn" id="promoBtn" type="button" aria-label="Predvajaj video z zvokom / Play video with sound"><i></i></button>
-  </div>
-  <p class="credit lang sl">Video je 3D-prikaz, ventilator in dim sta ilustrativna. Model avta v videu in na slikah: »Car Concept«, Eric Chadwick / DGG, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, prebarvan.</p>
-  <p class="credit lang en">The video is a 3D visualisation; the fan and smoke are illustrative. Car model in the video and images: “Car Concept” by Eric Chadwick / DGG, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, recoloured.</p>
-</section>
-
 <!-- O projektu -->
 <div class="about-section" id="projekt">
 
@@ -297,12 +281,14 @@
 <section class="film" id="film">
   <div class="film-pin">
     <div class="film-frame" id="filmFrame">
-      <video id="video" muted loop playsinline preload="none" poster="video/aerovis-1.0.webp" aria-label="AEROVIS 1.0 v akciji: megla teče okoli modela dirkalnika">
-        <source src="video/aerovis-1.0.mp4" type="video/mp4">
+      <video id="video" muted loop playsinline preload="none" poster="video/aerovis-2.0.webp" aria-label="AEROVIS 2.0 v akciji: zrak teče čez model avtomobila, 3D-prikaz / AEROVIS 2.0 in action, 3D visualisation">
+        <source src="video/aerovis-2.0-720.mp4" type="video/mp4" media="(max-width: 900px)">
+        <source src="video/aerovis-2.0.mp4" type="video/mp4">
       </video>
       <div class="film-text">
-        <h2 class="lang sl">1.0 v akciji</h2>
-        <h2 class="lang en">1.0 in action</h2>
+        <h2 class="lang sl">2.0 v akciji</h2>
+        <h2 class="lang en">2.0 in action</h2>
+        <button class="film-btn sound" id="soundBtn" type="button" aria-pressed="false" aria-label="Zvok / Sound"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5z" fill="#000"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
         <button class="film-btn" id="filmBtn" type="button" aria-label="Predvajaj ali ustavi video / Play or pause video"><i></i></button>
       </div>
     </div>
@@ -320,6 +306,8 @@
   <div class="links">
     <a href="https://github.com/blazkrzisnik/aerovis-website">GitHub</a>
   </div>
+  <p class="credit lang sl">Video je 3D-prikaz, ventilator in dim sta ilustrativna. Model avta v videu in na slikah: »Car Concept«, Eric Chadwick / DGG, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, prebarvan.</p>
+  <p class="credit lang en">The video is a 3D visualisation; the fan and smoke are illustrative. Car model in the video and images: “Car Concept” by Eric Chadwick / DGG, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, recoloured.</p>
 </footer>
 
 <script src="js/site.js" defer></script>

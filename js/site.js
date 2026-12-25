@@ -57,7 +57,7 @@
   $('#dotWhite').addEventListener('click', function () { setTheme(false); });
 
   /* ---------- razkrivanje vsebine ---------- */
-  var reveal = $$('.content-row, .part-grid, .promo-head, .promo-frame, .evo-head, .compare, .evo-cols');
+  var reveal = $$('.content-row, .part-grid, .evo-head, .compare, .evo-cols');
   if ('IntersectionObserver' in window && !calm) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('active'); io.unobserve(e.target); } });
@@ -87,16 +87,12 @@
     if (es[0].isIntersecting) { if (!stopped) { var r = video.play(); if (r) r.catch(function () {}); } } else video.pause();
   }, { threshold: 0.25 }).observe(video);
 
-  /* ---------- video 2.0: z zvokom, samo na klik ---------- */
-  var promo = $('#promoFrame'), clip = $('#promoVideo');
-  $('#promoBtn').addEventListener('click', function () {
-    promo.classList.add('playing'); clip.controls = true; clip.focus();
-    var r = clip.play(); if (r) r.catch(function () {});
+  // brskalnik dovoli samodejni začetek samo brez zvoka, zato ga vklopi gumb
+  var sound = $('#soundBtn');
+  sound.addEventListener('click', function () {
+    video.muted = !video.muted; sound.setAttribute('aria-pressed', !video.muted);
+    if (!video.muted && video.paused) { stopped = false; video.play(); }
   });
-  clip.addEventListener('ended', function () { clip.controls = false; promo.classList.remove('playing'); clip.load(); });
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
-    if (!es[0].isIntersecting && !document.fullscreenElement) clip.pause();
-  }).observe(clip);
 
   /* ---------- drsenje ---------- */
   var stage = $('#stage'), hero = $('#hero'), film = $('#film'), frame = $('#filmFrame');
