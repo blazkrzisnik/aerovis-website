@@ -30,8 +30,8 @@
   function mark() {
     var d = body.classList.contains('dark');
     $('#dotBlack').setAttribute('aria-pressed', d);
-    $('#dotOrange').setAttribute('aria-pressed', !d);
-    $('meta[name=theme-color]').content = d ? '#000000' : '#dfd7c5';
+    $('#dotWhite').setAttribute('aria-pressed', !d);
+    $('meta[name=theme-color]').content = d ? '#000000' : '#fbfbfa';
   }
   function apply(dark) {
     body.classList.toggle('dark', dark);
@@ -54,7 +54,7 @@
   }
   mark();
   $('#dotBlack').addEventListener('click', function () { setTheme(true); });
-  $('#dotOrange').addEventListener('click', function () { setTheme(false); });
+  $('#dotWhite').addEventListener('click', function () { setTheme(false); });
 
   /* ---------- razkrivanje vsebine ---------- */
   var reveal = $$('.content-row, .evo-head, .compare, .evo-cols');

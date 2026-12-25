@@ -9,7 +9,7 @@
   <meta property="og:description" content="Kjer zrak postane viden.">
   <meta property="og:image" content="https://www.aerovis.org/SLIKE/2.0/tok.jpg">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#dfd7c5">
+  <meta name="theme-color" content="#fbfbfa">
   <link rel="icon" href="SLIKE/avis-icon-nobg.png">
   <link rel="preload" href="fonts/ethnocentric/Ethnocentric-Regular.otf" as="font" type="font/otf" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -37,7 +37,7 @@
     <div class="card"><img src="SLIKE/1.0/m4.webp" alt=""></div>
     <div class="card"><img src="SLIKE/1.0/m7.webp" alt=""></div>
     <div class="card"><img src="SLIKE/2.0/m-napis.webp" alt=""></div>
-    <div class="card"><img src="SLIKE/2.0/m-oranzna.webp" alt=""></div>
+    <div class="card"><img src="SLIKE/2.0/m-ventilator.webp" alt=""></div>
     <div class="card"><img src="SLIKE/2.0/m-komora.webp" alt=""></div>
   </div>
   <div class="preloader-text">
@@ -56,7 +56,7 @@
 
 <div class="corner-dots">
   <button class="dot dot-black" id="dotBlack" type="button" aria-label="Temna tema / Dark theme"></button>
-  <button class="dot dot-orange" id="dotOrange" type="button" aria-label="Svetla tema / Light theme"></button>
+  <button class="dot dot-white" id="dotWhite" type="button" aria-label="Svetla tema / Light theme"></button>
 </div>
 
 <main>
@@ -81,29 +81,31 @@
     <canvas class="stage-canvas" id="scene" aria-hidden="true"></canvas>
 
     <div class="part-labels" aria-hidden="true">
+      <div data-part="grid"><span class="lang sl">Črna vstopna mreža</span><span class="lang en">Black intake grille</span></div>
       <div data-part="loft"><span class="lang sl">Vstopni lijak</span><span class="lang en">Inlet cone</span></div>
       <div data-part="mid"><span class="lang sl">Testna komora</span><span class="lang en">Test chamber</span></div>
       <div data-part="glass"><span class="lang sl">Prozoren pokrov</span><span class="lang en">Clear cover</span></div>
       <div data-part="exh"><span class="lang sl">Izpuh</span><span class="lang en">Exhaust</span></div>
+      <div data-part="fan"><span class="lang sl">Ventilator</span><span class="lang en">Fan</span></div>
       <div data-part="base"><span class="lang sl">Elektronika</span><span class="lang en">Electronics</span></div>
     </div>
 
     <div class="steps" id="steps">
       <article class="step" data-from="0.17" data-to="0.35">
-        <div class="lang sl"><h2>Večji vstop, hitrejši zrak</h2><p>Lijak zajame zrak skozi odprtino 250 × 250 mm in ga zoži na 120 × 160 mm. Zrak se zato pospeši, še preden doseže model.</p></div>
-        <div class="lang en"><h2>Wider inlet, faster air</h2><p>The cone takes in air through a 250 × 250 mm opening and narrows it to 120 × 160 mm, so the air speeds up before it reaches the model.</p></div>
+        <div class="lang sl"><h2>Večji vstop, hitrejši zrak</h2><p>Zrak vstopi skozi črno mrežo s 1050 odprtinami, ki ga usmeri. Lijak ga nato s 240 × 240 mm zoži na 100 × 140 mm, zato se pospeši, še preden doseže model.</p></div>
+        <div class="lang en"><h2>Wider inlet, faster air</h2><p>Air enters through a black grille with 1,050 openings that straightens it. The cone then narrows it from 240 × 240 mm to 100 × 140 mm, so it speeds up before it reaches the model.</p></div>
       </article>
       <article class="step" data-from="0.38" data-to="0.60">
-        <div class="lang sl"><h2>Pet delov</h2><p>Celotno ohišje je na novo zmodelirano v Autodesk Fusion. Vsak del je ločen, elektronika pa ima svoj podstavek.</p></div>
-        <div class="lang en"><h2>Five parts</h2><p>The whole enclosure was remodelled in Autodesk Fusion. Every part is separate, and the electronics get their own base.</p></div>
+        <div class="lang sl"><h2>Šest delov in ventilator</h2><p>Celotno ohišje je na novo zmodelirano v Autodesk Fusion. Izpuh se razširi na 20 × 20 cm, da vanj sede ventilator Noctua, elektronika pa ima svoj podstavek.</p></div>
+        <div class="lang en"><h2>Six parts and a fan</h2><p>The whole enclosure was remodelled in Autodesk Fusion. The exhaust widens to 20 × 20 cm to fit a Noctua fan, and the electronics get their own base.</p></div>
       </article>
       <article class="step" data-from="0.63" data-to="0.765">
         <div class="lang sl"><h2>Odpri, vstavi model</h2><p>Prozoren pokrov se odpre navzgor. Testna komora je dolga 350 mm, model pa vidiš od spredaj in od zgoraj.</p></div>
         <div class="lang en"><h2>Open it, place a model</h2><p>The clear cover opens upwards. The test chamber is 350 mm long, and you see the model from the front and from above.</p></div>
       </article>
       <article class="step" data-from="0.79" data-to="0.95">
-        <div class="lang sl"><h2>In zrak dobi obliko</h2><p>Cilj različice 2.0 je boljši pretok in jasnejše tokovnice. Za zdaj je to še 3D-model, prikaz zraka pa ilustracija. Naslednji korak je preizkus v praksi.</p></div>
-        <div class="lang en"><h2>And air takes shape</h2><p>Version 2.0 aims for better airflow and clearer streamlines. For now it is a 3D model and the airflow shown is an illustration. Next comes the real-world test.</p></div>
+        <div class="lang sl"><h2>In zrak dobi obliko</h2><p>Cilj različice 2.0 je boljši pretok in jasnejše tokovnice. Za zdaj je to še 3D-model, ventilator in zrak pa sta prikazana ilustrativno. Naslednji korak je preizkus v praksi.</p></div>
+        <div class="lang en"><h2>And air takes shape</h2><p>Version 2.0 aims for better airflow and clearer streamlines. For now it is a 3D model, and the fan and airflow shown are illustrations. Next comes the real-world test.</p></div>
       </article>
     </div>
 
@@ -125,8 +127,8 @@
       </div>
     </div>
     <div class="image-box"><div class="hover-image" data-v="2.0">
-      <img class="main-img" src="SLIKE/2.0/tri-cetrt.webp" width="1080" height="1440" loading="lazy" alt="AEROVIS 2.0 od spredaj">
-      <img class="hover-img" src="SLIKE/2.0/zadaj.webp" width="1080" height="1440" loading="lazy" alt="AEROVIS 2.0 od zadaj, z oranžnim izpuhom">
+      <img class="main-img" src="SLIKE/2.0/tri-cetrt.webp" style="object-position:100% 50%" width="1080" height="1440" loading="lazy" alt="AEROVIS 2.0 od spredaj">
+      <img class="hover-img" src="SLIKE/2.0/zadaj.webp" width="1080" height="1440" loading="lazy" alt="AEROVIS 2.0 od zadaj, z ventilatorjem v belem izpuhu">
     </div></div>
   </div>
 
@@ -159,8 +161,8 @@
       </div>
     </div>
     <div class="image-box"><div class="hover-image" data-v="2.0">
-      <img class="main-img" src="SLIKE/2.0/deli.webp" width="1080" height="1440" loading="lazy" alt="Razstavljen AEROVIS 2.0: lijak, komora, pokrov, izpuh in podstavek">
-      <img class="hover-img" src="SLIKE/2.0/lijak.webp" width="1080" height="1440" loading="lazy" alt="Pogled v vstopni lijak AEROVIS 2.0">
+      <img class="main-img" src="SLIKE/2.0/deli.webp" style="object-position:100% 50%" width="1080" height="1440" loading="lazy" alt="Razstavljen AEROVIS 2.0: črna mreža, lijak, komora, pokrov, izpuh, ventilator in podstavek">
+      <img class="hover-img" src="SLIKE/2.0/lijak.webp" width="1080" height="1440" loading="lazy" alt="Črna vstopna mreža AEROVIS 2.0">
     </div></div>
   </div>
 
@@ -168,6 +170,7 @@
     <div class="text-box">
       <div class="lang sl">
         <h2>Prihodnost projekta</h2>
+        <p>Različica 2.0 bo dobila tudi senzor za vlago in temperaturo zraka.</p>
         <p><span class="brand">AEROVIS</span> ni le fizični model vetrnega tunela. V prihodnosti želiva razviti tudi lastno aplikacijo, ki bo omogočala spremljanje dodatnih podatkov, kot so:</p>
         <ul>
           <li>hitrost zraka,</li>
@@ -178,6 +181,7 @@
       </div>
       <div class="lang en">
         <h2>The future of the project</h2>
+        <p>Version 2.0 will also get an air humidity and temperature sensor.</p>
         <p><span class="brand">AEROVIS</span> is not just a physical wind tunnel model. In the future we also want to build our own app that tracks additional data, such as:</p>
         <ul>
           <li>air speed,</li>
@@ -188,7 +192,7 @@
       </div>
     </div>
     <div class="image-box"><div class="hover-image" data-v="2.0">
-      <img class="main-img" src="SLIKE/2.0/oranzna.webp" width="1080" height="1440" loading="lazy" alt="AEROVIS 2.0 na oranžnem ozadju">
+      <img class="main-img" src="SLIKE/2.0/ventilator.webp" width="1080" height="1440" loading="lazy" alt="Izpuh AEROVIS 2.0 z 20-centimetrskim ventilatorjem">
       <img class="hover-img" src="SLIKE/2.0/zgoraj.webp" width="1080" height="1440" loading="lazy" alt="AEROVIS 2.0 od zgoraj">
     </div></div>
   </div>
@@ -239,7 +243,7 @@
   </div>
 
   <div class="compare" id="compare">
-    <img src="SLIKE/2.0/primerjava.webp" width="1380" height="777" loading="lazy" alt="AEROVIS 2.0 od strani">
+    <img src="SLIKE/2.0/primerjava.webp" width="1380" height="776" loading="lazy" alt="AEROVIS 2.0 od strani">
     <img class="compare-old" src="SLIKE/1.0/primerjava.webp" width="1500" height="844" loading="lazy" alt="AEROVIS 1.0 od strani">
     <span class="compare-tag old">1.0</span><span class="compare-tag new">2.0</span>
     <span class="compare-line" aria-hidden="true"></span>
@@ -254,8 +258,8 @@
     </div>
     <div>
       <h3>2.0</h3>
-      <p class="lang sl">Novo ohišje v 3D-modelu. Večji vstopni lijak, prozoren pokrov in ločen podstavek za elektroniko.</p>
-      <p class="lang en">A new enclosure as a 3D model. A larger inlet cone, a clear cover and a separate electronics base.</p>
+      <p class="lang sl">Novo belo-črno ohišje v 3D-modelu. Večji lijak s črno mrežo, izpuh za 20-centimetrski ventilator, prozoren pokrov in ločen podstavek za elektroniko. Dodan bo še senzor za vlago in temperaturo.</p>
+      <p class="lang en">A new black and white enclosure as a 3D model. A larger cone with a black grille, an exhaust for a 20 cm fan, a clear cover and a separate electronics base. A humidity and temperature sensor will be added.</p>
     </div>
   </div>
 </section>
