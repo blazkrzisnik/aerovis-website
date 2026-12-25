@@ -9,8 +9,6 @@ Statična stran, brez posebnega strežnika. Ob potisku na `master` jo objavi Ver
 - `video/aerovis-1.0.mp4` – prva različica v akciji
 - `video/aerovis-2.0.mp4` – promo video različice 2.0 (3D-prikaz)
 - Model avta v promo videu in na slikah iz njega: »Car Concept«, Eric Chadwick / DGG, CC BY 4.0, prebarvan. Navedba mora ostati na strani.
-- `fonts/` – Literata, CMU Serif in Jost (SIL OFL) ter Ethnocentric za napis AEROVIS
-- Barve za svetlo in temno temo so na vrhu `style.css`
 
 Po spremembi `src/scene.js`:
 

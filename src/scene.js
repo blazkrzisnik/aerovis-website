@@ -15,8 +15,8 @@ const V = (x, y, z) => new Vector3(x, y, z);
 
 // Kadri: napredek, smer kamere, točka pogleda, vidna širina (v enotah po 10 cm)
 const SHOTS = [
-  { p: 0.00, dir: [0.42, 0.20, 1.0],  at: [1, 1.2, 0],     w: 15 },
-  { p: 0.11, dir: [0.30, 0.16, 1.0],  at: [1, 1.2, 0],     w: 15 },
+  { p: 0.00, dir: [0.42, 0.20, 1.0],  at: [1, 1.2, 0],     w: 10.6 },
+  { p: 0.11, dir: [0.30, 0.16, 1.0],  at: [1, 1.2, 0],     w: 10.6 },
   { p: 0.23, dir: [-1.0, 0.30, 1.0],  at: [0.75, 1.2, 0],  w: 15 },
   { p: 0.34, dir: [-0.85, 0.24, 1.0], at: [0.75, 1.2, 0],  w: 15 },
   { p: 0.46, dir: [0.50, 0.42, 1.0],  at: [1.3, 1.4, 0],  w: 20.6 },
@@ -25,7 +25,7 @@ const SHOTS = [
   { p: 0.74, dir: [0.20, 0.30, 1.0],  at: [1.1, 1.6, 0],   w: 7.8 },
   { p: 0.84, dir: [-0.14, 0.14, 1.0], at: [1.2, 1.2, 0],   w: 15 },
   { p: 0.93, dir: [-0.30, 0.16, 1.0], at: [1.2, 1.2, 0],   w: 15 },
-  { p: 1.00, dir: [-0.42, 0.16, 1.0], at: [1, 1.2, 0],     w: 15 }
+  { p: 1.00, dir: [-0.42, 0.16, 1.0], at: [1, 1.2, 0],     w: 10.6 }
 ].map(s => ({ p: s.p, dir: V(...s.dir).normalize(), at: V(...s.at), w: s.w }));
 
 // Notranji presek tunela pri danem x (izmerjen iz modela)
@@ -190,8 +190,9 @@ export async function start({ canvas, stage, labels, calm }) {
     let i = 0; while (i < SHOTS.length - 2 && p > SHOTS[i + 1].p) i++;
     const a = SHOTS[i], b = SHOTS[i + 1], k = ease(clamp((p - a.p) / (b.p - a.p), 0, 1));
     dir.lerpVectors(a.dir, b.dir, k); at.lerpVectors(a.at, b.at, k);
-    const narrow = W / H < 0.9;
-    const width = lerp(a.w, b.w, k) * (narrow ? 0.74 : 1);
+    const narrow = W / H < 0.9, hero = 1 - span(p, 0.05, 0.16);
+    const text = span(p, 0.1, 0.2) * (1 - span(p, 0.94, 1));
+    const width = lerp(a.w, b.w, k) * (narrow ? lerp(0.9, 0.74, text) : 1);
     const idle = calm ? 0 : Math.sin(time * 0.35) * 0.05;
     dir.applyAxisAngle(V(0, 1, 0), idle + mx * 0.16).normalize();
     dir.y += my * 0.05;
@@ -199,7 +200,7 @@ export async function start({ canvas, stage, labels, calm }) {
     // na širokih zaslonih omejimo tudi po višini
     const dist = Math.max(width / (2 * tan * camera.aspect), (narrow ? 0 : width * 0.62) / (2 * tan) );
     // prostor za besedilo: model na širokem zaslonu desno, na telefonu više
-    camera.setViewOffset(W, H, narrow ? 0 : -W * (0.165 + 0.02 * span(p, 0.76, 0.84)), narrow ? H * 0.11 : 0, W, H);
+    camera.setViewOffset(W, H, narrow ? 0 : -W * (0.165 + 0.02 * span(p, 0.76, 0.84)) * text, narrow ? H * (0.11 * text + 0.03 * hero) : -H * 0.15 * hero, W, H);
     camera.position.copy(at).addScaledVector(dir, dist);
     camera.lookAt(at); camera.updateMatrixWorld();
 
@@ -223,7 +224,7 @@ export async function start({ canvas, stage, labels, calm }) {
     // mreža se med odpiranjem pokrova umakne besedilu
     mats.grid.opacity = 1 - span(p, 0.565, 0.61) * (1 - span(p, 0.83, 0.88)); mats.grid.depthWrite = mats.grid.opacity > 0.5; part.grid.visible = mats.grid.opacity > 0.01;
     uni.amount.value = span(p, 0.755, 0.87); flow.visible = uni.amount.value > 0.001;
-    uni.from.value = narrow ? 0 : 0.21;
+    uni.from.value = narrow ? 0 : 0.21 * text;
     uni.t.value = calm ? 0 : time;
     shadow.material.opacity = (dark ? 0.9 : 0.75) * (1 - ex * 0.55);
 
