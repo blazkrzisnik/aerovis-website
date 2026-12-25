@@ -2,17 +2,17 @@
 <html lang="sl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AEROVIS 2.0 – namizni vetrni tunel</title>
   <meta name="description" content="AEROVIS je namizni vetrni tunel za vizualizacijo aerodinamike avtomobilov. Spoznaj novo zasnovo 2.0 in razvoj od prvega delujočega prototipa.">
   <meta property="og:title" content="AEROVIS 2.0 – namizni vetrni tunel">
   <meta property="og:description" content="Kjer zrak postane viden.">
   <meta property="og:image" content="https://www.aerovis.org/SLIKE/2.0/tok.jpg">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#fbfbfa">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" href="SLIKE/avis-icon-nobg.png">
   <link rel="preload" href="fonts/ethnocentric/Ethnocentric-Regular.otf" as="font" type="font/otf" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="fonts/literata/literata-300.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     // tema, jezik in uvodna animacija se določijo pred prvim izrisom
     (function (d) {
@@ -21,63 +21,77 @@
       c.add('js');
       if (s.t === 'dark') c.add('start-dark');
       if (s.l === 'en') c.add('start-en');
-      if (s.v || matchMedia('(prefers-reduced-motion: reduce)').matches) c.add('no-intro');
+      if (!s.v && !matchMedia('(prefers-reduced-motion: reduce)').matches) c.add('uvod');
     })(document.documentElement);
   </script>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body class="lang-sl">
 <script>
   if (document.documentElement.classList.contains('start-dark')) document.body.classList.add('dark');
   if (document.documentElement.classList.contains('start-en')) { document.body.className = document.body.className.replace('lang-sl', 'lang-en'); document.documentElement.lang = 'en'; }
 </script>
+<a class="preskoci" href="#vsebina"><span class="lang sl">Preskoči na vsebino</span><span class="lang en">Skip to content</span></a>
 
-<div id="preloader" aria-hidden="true">
-  <div class="stack">
-    <div class="card"><img src="SLIKE/1.0/m1.webp" alt=""></div>
-    <div class="card"><img src="SLIKE/1.0/m4.webp" alt=""></div>
-    <div class="card"><img src="SLIKE/1.0/m7.webp" alt=""></div>
-    <div class="card"><img src="SLIKE/2.0/m-napis.webp" alt=""></div>
-    <div class="card"><img src="SLIKE/2.0/m-ventilator.webp" alt=""></div>
-    <div class="card"><img src="SLIKE/2.0/m-komora.webp" alt=""></div>
+<div class="uvodna" aria-hidden="true"><svg viewBox="0 0 400 150"><path class="lok" pathLength="1" d="M8 58C70 58 112 14 200 14S330 58 392 58"/><path class="lok" pathLength="1" d="M8 104C70 104 112 137 200 137S330 104 392 104"/><text x="200" y="97" text-anchor="middle">AEROVIS</text></svg></div>
+
+<header class="glava" id="glava">
+  <button class="ikona odpri" type="button" aria-label="Meni / Menu" aria-expanded="false" aria-controls="meni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg></button>
+  <nav class="meni" id="meni" aria-label="Meni / Menu">
+    <a href="#video-2"><span class="lang sl">Video</span><span class="lang en">Video</span></a>
+    <a href="#stage"><span class="lang sl">3D-model</span><span class="lang en">3D model</span></a>
+    <a href="#projekt"><span class="lang sl">Projekt</span><span class="lang en">Project</span></a>
+    <a href="#razvoj"><span class="lang sl">Razvoj</span><span class="lang en">Evolution</span></a>
+  </nav>
+  <a class="znak" href="#vsebina" aria-label="AEROVIS"><svg viewBox="0 0 400 150" aria-hidden="true"><path class="lok" d="M8 58C70 58 112 14 200 14S330 58 392 58"/><path class="lok" d="M8 104C70 104 112 137 200 137S330 104 392 104"/><text x="200" y="97" text-anchor="middle">AEROVIS</text></svg></a>
+  <div class="orodja">
+    <button class="lang-btn" id="langSL" type="button" lang="sl" aria-label="Slovenščina">SL</button>
+    <button class="lang-btn" id="langEN" type="button" lang="en" aria-label="English">EN</button>
+    <button class="ikona tema" id="tema" type="button" aria-label="Zamenjaj temo / Change theme"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="m"><path fill="#fff" stroke="none" d="M0 0h24v24H0z"/><circle class="senca" cx="17" cy="8" r="7" fill="#000" stroke="none"/></mask><circle class="krog" cx="12" cy="12" r="4.4" mask="url(#m)" fill="currentColor" stroke="none"/><path class="zarki" d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
   </div>
-  <div class="preloader-text">
-    <div class="text-inner">
-      <span class="letter">A</span><span class="letter">E</span><span class="letter">R</span><span class="letter">O</span><span class="letter">V</span><span class="letter">I</span><span class="letter">S</span>
+</header>
+
+<main id="vsebina">
+
+<!-- Naslovnica -->
+<section class="naslovnica">
+  <p class="geslo"><span class="lang sl">Kjer zrak postane viden.</span><span class="lang en">Where air becomes visible.</span></p>
+  <div class="naslovnica-besedilo">
+    <h1 aria-label="AEROVIS 2.0"><span class="vrsta" aria-hidden="true"><i style="--i:0">A</i><i style="--i:1">E</i><i style="--i:2">R</i><i style="--i:3">O</i><i style="--i:4">V</i><i style="--i:5">I</i><i style="--i:6">S</i></span><span class="vrsta druga" aria-hidden="true"><i style="--i:8">2</i><i style="--i:9">.</i><i style="--i:10">0</i></span></h1>
+    <p class="zapoved"><span class="lang sl">Namizni vetrni tunel.</span><span class="lang en">A desktop wind tunnel.</span></p>
+    <a class="gumb" href="#stage"><span class="lang sl">Razišči</span><span class="lang en">Explore</span></a>
+    <blockquote><span class="lang sl">Večji lijak, črna vstopna mreža in izpuh za 20-centimetrski ventilator. Nova različica ima povsem na novo zmodelirano ohišje.</span><span class="lang en">A larger cone, a black intake grille and an exhaust for a 20 cm fan. The new version has a completely remodelled enclosure.</span></blockquote>
+  </div>
+  <div class="naslovnica-slika"><img src="SLIKE/2.0/avto-tok.webp" width="1080" height="1080" alt="Tokovnice zraka okoli modela avtomobila v AEROVIS 2.0" fetchpriority="high"></div>
+</section>
+
+<!-- Misel -->
+<section class="misel">
+  <p class="lang sl"><span class="b">Zrak</span> <span class="b">je</span> <span class="b menjava"><span>neviden.</span><span aria-hidden="true">viden.</span></span></p>
+  <p class="lang en"><span class="b">Air</span> <span class="b">is</span> <span class="b menjava"><span>invisible.</span><span aria-hidden="true">visible.</span></span></p>
+</section>
+
+<!-- Promo video 2.0 -->
+<section class="predstavitev" id="video-2">
+  <div class="ovoj predstavitev-glava" data-pokazi>
+    <h2><span class="lang sl">Aerovis 2.0 na videu</span><span class="lang en">Aerovis 2.0 on film</span></h2>
+    <p><span class="lang sl">38 sekund od prižiga do zraka, ki steče čez avto.</span><span class="lang en">38 seconds, from switching on to air flowing over the car.</span></p>
+  </div>
+  <div class="ovoj">
+    <div class="predvajalnik" id="promo" data-odpri>
+      <video id="promoVideo" playsinline preload="none" poster="video/aerovis-2.0.webp" width="1920" height="1080" aria-label="Predstavitveni video AEROVIS 2.0 / AEROVIS 2.0 promo video">
+        <source src="video/aerovis-2.0.mp4" type="video/mp4">
+      </video>
+      <button class="predvajaj" id="promoBtn" type="button" aria-label="Predvajaj video z zvokom / Play video with sound"><i></i><span class="lang sl">Predvajaj</span><span class="lang en">Play</span></button>
     </div>
+    <p class="opomba"><span class="lang sl">Video je 3D-prikaz, ventilator in dim sta ilustrativna. Model avta: »Car Concept«, Eric Chadwick / DGG, licenca <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, prebarvan.</span><span class="lang en">The video is a 3D visualisation; the fan and smoke are illustrative. Car model: “Car Concept” by Eric Chadwick / DGG, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, recoloured.</span></p>
   </div>
-</div>
+</section>
 
-<div id="theme-wipe" aria-hidden="true"></div>
-
-<div class="lang-switch">
-  <button class="lang-btn" id="langSL" type="button" lang="sl" aria-label="Slovenščina">SL</button>
-  <button class="lang-btn" id="langEN" type="button" lang="en" aria-label="English">EN</button>
-</div>
-
-<div class="corner-dots">
-  <button class="dot dot-black" id="dotBlack" type="button" aria-label="Temna tema / Dark theme"></button>
-  <button class="dot dot-white" id="dotWhite" type="button" aria-label="Svetla tema / Light theme"></button>
-</div>
-
-<main>
-
-<!-- AEROVIS 2.0: naslov in živi 3D-model -->
+<!-- Živi 3D-model -->
 <section class="stage" id="stage">
   <div class="stage-pin">
-
-    <div class="hero" id="hero">
-      <h1 class="hero-logo" aria-label="AEROVIS 2.0">
-        <span>A</span><span>E</span><span>R</span><span>O</span><span>V</span><span>I</span><span>S</span>
-      </h1>
-      <div class="hero-loading"><div class="hero-loading-fill"></div></div>
-      <div class="hero-sub">
-        <p class="hero-line lang sl">Kjer zrak postane viden.</p>
-        <p class="hero-line lang en">Where air becomes visible.</p>
-        <span class="sub-version">2.0</span>
-      </div>
-    </div>
-
-    <img class="stage-poster" id="poster" src="SLIKE/2.0/naslovna.webp" width="2000" height="1100" alt="3D-model namiznega vetrnega tunela AEROVIS 2.0">
+    <img class="stage-poster" id="poster" src="SLIKE/2.0/naslovna.webp" width="2000" height="1100" loading="lazy" alt="3D-model namiznega vetrnega tunela AEROVIS 2.0">
     <canvas class="stage-canvas" id="scene" aria-hidden="true"></canvas>
 
     <div class="part-labels" aria-hidden="true">
@@ -91,6 +105,10 @@
     </div>
 
     <div class="steps" id="steps">
+      <article class="step" data-from="-1" data-to="0.15">
+        <div class="lang sl"><h2>Oglej si ga od blizu</h2><p>To je živi 3D-model različice 2.0. Drsaj navzdol in tunel se bo obrnil, razstavil in odprl.</p></div>
+        <div class="lang en"><h2>Take a closer look</h2><p>This is a live 3D model of version 2.0. Scroll down and the tunnel turns, comes apart and opens.</p></div>
+      </article>
       <article class="step" data-from="0.17" data-to="0.35">
         <div class="lang sl"><h2>Večji vstop, hitrejši zrak</h2><p>Zrak vstopi skozi črno mrežo s 1050 odprtinami, ki ga usmeri. Lijak ga nato s 240 × 240 mm zoži na 100 × 140 mm, zato se pospeši, še preden doseže model.</p></div>
         <div class="lang en"><h2>Wider inlet, faster air</h2><p>Air enters through a black grille with 1,050 openings that straightens it. The cone then narrows it from 240 × 240 mm to 100 × 140 mm, so it speeds up before it reaches the model.</p></div>
@@ -103,160 +121,149 @@
         <div class="lang sl"><h2>Odpri, vstavi model</h2><p>Prozoren pokrov se odpre navzgor. Testna komora je dolga 350 mm, model pa vidiš od spredaj in od zgoraj.</p></div>
         <div class="lang en"><h2>Open it, place a model</h2><p>The clear cover opens upwards. The test chamber is 350 mm long, and you see the model from the front and from above.</p></div>
       </article>
-      <article class="step" data-from="0.79" data-to="0.95">
+      <article class="step" data-from="0.79" data-to="2">
         <div class="lang sl"><h2>In zrak dobi obliko</h2><p>Cilj različice 2.0 je boljši pretok in jasnejše tokovnice. Za zdaj je to še 3D-model, ventilator in zrak pa sta prikazana ilustrativno. Naslednji korak je preizkus v praksi.</p></div>
         <div class="lang en"><h2>And air takes shape</h2><p>Version 2.0 aims for better airflow and clearer streamlines. For now it is a 3D model, and the fan and airflow shown are illustrations. Next comes the real-world test.</p></div>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- Deli -->
+<section class="razdelek" id="deli">
+  <div class="ovoj">
+    <h2 class="naslov" data-pokazi><span class="lang sl">Deli</span><span class="lang en">Parts</span></h2>
+    <ul class="mreza">
+      <li data-pokazi><a class="kartica" href="#stage" data-kader="0.28">
+        <div class="kartica-slika"><img src="SLIKE/2.0/lijak.webp" width="1080" height="1440" alt="" loading="lazy"><img src="SLIKE/2.0/tri-cetrt.webp" width="1080" height="1440" alt="" loading="lazy"></div>
+        <h3><span class="lang sl">Črna mreža in lijak</span><span class="lang en">Black grille and cone</span></h3><p><span class="lang sl">1050 odprtin</span><span class="lang en">1,050 openings</span></p></a></li>
+      <li data-pokazi style="--z:.08s"><a class="kartica" href="#stage" data-kader="0.72">
+        <div class="kartica-slika"><img src="SLIKE/2.0/komora.webp" width="1080" height="1440" alt="" loading="lazy"><img src="SLIKE/2.0/zgoraj.webp" width="1080" height="1440" alt="" loading="lazy"></div>
+        <h3><span class="lang sl">Testna komora</span><span class="lang en">Test chamber</span></h3><p><span class="lang sl">350 mm, prozoren pokrov</span><span class="lang en">350 mm, clear cover</span></p></a></li>
+      <li data-pokazi style="--z:.16s"><a class="kartica" href="#stage" data-kader="0.52">
+        <div class="kartica-slika"><img src="SLIKE/2.0/ventilator.webp" width="1080" height="1440" alt="" loading="lazy"><img src="SLIKE/2.0/zadaj.webp" width="1080" height="1440" alt="" loading="lazy"></div>
+        <h3><span class="lang sl">Izpuh z ventilatorjem</span><span class="lang en">Exhaust with a fan</span></h3><p>20 × 20 cm</p></a></li>
+      <li data-pokazi style="--z:.24s"><a class="kartica" href="#stage" data-kader="0.52">
+        <div class="kartica-slika"><img src="SLIKE/2.0/napis.webp" width="1080" height="1440" alt="" loading="lazy"><img src="SLIKE/2.0/temna.webp" width="1080" height="1440" alt="" loading="lazy"></div>
+        <h3><span class="lang sl">Podstavek</span><span class="lang en">Base</span></h3><p><span class="lang sl">Prostor za elektroniko</span><span class="lang en">Room for electronics</span></p></a></li>
+    </ul>
+    <ul class="lastnosti">
+      <li data-pokazi><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25"/><circle cx="32" cy="32" r="17"/><path d="M32 32l8-9M32 7v5M7 32h5M57 32h-5"/></svg><span class="lang sl">Krmiljenje z M5Dial</span><span class="lang en">Controlled with an M5Dial</span></li>
+      <li data-pokazi style="--z:.1s"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M5 20c10 0 14-9 24-9s14 9 30 9M5 32c10 0 14-6 24-6s14 6 30 6M5 44c10 0 14 6 24 6s14-6 30-6"/></svg><span class="lang sl">Doma narejena naprava za meglo</span><span class="lang en">Home-built fog machine</span></li>
+      <li data-pokazi style="--z:.2s"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 37V13a7 7 0 0 1 14 0v24a12 12 0 1 1-14 0zM25 20v26M49 14c5 7 8 11 8 16a8 8 0 0 1-16 0c0-5 3-9 8-16z"/></svg><span class="lang sl">V pripravi: senzor za vlago in temperaturo</span><span class="lang en">Coming: humidity and temperature sensor</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- O projektu -->
+<section class="razdelek pesek" id="projekt">
+  <div class="ovoj">
+
+    <div class="par">
+      <div data-pokazi>
+        <div class="lang sl">
+          <h2>Kaj je Aerovis?</h2>
+          <p>AEROVIS je projekt, ki združuje tehnologijo, avtomobilizem in inovativno razmišljanje. Razvijava ga dva dijaka 3. letnika računalniške smeri na srednji tehniški šoli, z željo ustvariti nekaj drugačnega – namizni vetrni tunel za vizualizacijo aerodinamike avtomobilov.</p>
+        </div>
+        <div class="lang en">
+          <h2>What is Aerovis?</h2>
+          <p>AEROVIS is a project that combines technology, motorsport and innovative thinking. It is developed by two third-year computer science students at a technical high school, with the goal of creating something different – a desktop wind tunnel for visualizing the aerodynamics of cars.</p>
+        </div>
+      </div>
+      <figure data-odpri><img src="SLIKE/2.0/tri-cetrt.webp" width="1080" height="1440" loading="lazy" alt="AEROVIS 2.0 od spredaj"></figure>
+    </div>
+
+    <div class="par obrnjen">
+      <div data-pokazi>
+        <div class="lang sl">
+          <h2>Tehnologija</h2>
+          <p>Celoten design in razvoj sva zasnovala sama. Pri projektu uporabljava M5Dial, ventilator s hitrostjo 3000 RPM ter DIY fog machine, ki omogoča prikaz gibanja zraka okoli avtomobilov. Na ta način lahko opazujemo aerodinamične lastnosti modelov in bolje razumemo vpliv pretoka zraka na vozilo.</p>
+        </div>
+        <div class="lang en">
+          <h2>Technology</h2>
+          <p>We designed and developed everything ourselves. The project uses an M5Dial, a fan running at 3000 RPM and a DIY fog machine that makes the movement of air around cars visible. This lets us observe the aerodynamic properties of models and better understand the effect of airflow on a vehicle.</p>
+        </div>
+      </div>
+      <figure data-odpri><img src="SLIKE/1.0/4.webp" width="1080" height="1438" loading="lazy" alt="AEROVIS 1.0 z vrtljivim gumbom M5Dial"><figcaption>Aerovis 1.0</figcaption></figure>
+    </div>
+
+    <div class="par">
+      <div data-pokazi>
+        <div class="lang sl">
+          <h2>Samostojno učenje</h2>
+          <p>Velik del projekta temelji na samostojnem učenju. Modeliranje, načrtovanje in razvoj sistema sva se naučila sama skozi raziskovanje, testiranje in veliko praktičnega dela.</p>
+        </div>
+        <div class="lang en">
+          <h2>Self-taught development</h2>
+          <p>A large part of the project is based on self-taught learning. We learned modeling, design and system development on our own through research, testing and a lot of hands-on work.</p>
+        </div>
+      </div>
+      <figure data-odpri><img src="SLIKE/2.0/deli.webp" width="1080" height="1440" loading="lazy" alt="Razstavljen AEROVIS 2.0: črna mreža, lijak, komora, pokrov, izpuh, ventilator in podstavek"></figure>
+    </div>
+
+    <div class="par obrnjen">
+      <div data-pokazi>
+        <div class="lang sl">
+          <h2>Prihodnost projekta</h2>
+          <p>Različica 2.0 bo dobila tudi senzor za vlago in temperaturo zraka.</p>
+          <p>AEROVIS ni le fizični model vetrnega tunela. V prihodnosti želiva razviti tudi lastno aplikacijo, ki bo omogočala spremljanje dodatnih podatkov, kot so:</p>
+          <ul>
+            <li>hitrost zraka,</li>
+            <li>upor zraka,</li>
+            <li>ocenjena poraba goriva,</li>
+            <li>in druge aerodinamične informacije.</li>
+          </ul>
+        </div>
+        <div class="lang en">
+          <h2>The future of the project</h2>
+          <p>Version 2.0 will also get an air humidity and temperature sensor.</p>
+          <p>AEROVIS is not just a physical wind tunnel model. In the future we also want to build our own app that tracks additional data, such as:</p>
+          <ul>
+            <li>air speed,</li>
+            <li>air drag,</li>
+            <li>estimated fuel consumption,</li>
+            <li>and other aerodynamic information.</li>
+          </ul>
+        </div>
+      </div>
+      <figure data-odpri><img src="SLIKE/2.0/avto-zadaj.webp" width="1080" height="1080" loading="lazy" alt="Zrak se odlepi od zadnjega dela avtomobila, 3D-prikaz"></figure>
+    </div>
+
+    <div class="par">
+      <div data-pokazi>
+        <div class="lang sl">
+          <h2>Povezava s simulacijo</h2>
+          <p>Razmišljava tudi o povezavi s simulatorji vožnje, kot je Assetto Corsa, kjer bi lahko simulacije in podatke prenesli v virtualno okolje ter tako še bolj realistično prikazali vpliv aerodinamike na vozilo.</p>
+        </div>
+        <div class="lang en">
+          <h2>Connection with simulation</h2>
+          <p>We are also considering a link with driving simulators such as Assetto Corsa, where simulations and data could be transferred into a virtual environment to show the effect of aerodynamics on a vehicle even more realistically.</p>
+        </div>
+      </div>
+      <figure data-odpri><img src="SLIKE/2.0/avto-komora.webp" width="1080" height="1080" loading="lazy" alt="Model avtomobila v testni komori AEROVIS 2.0, 3D-prikaz"></figure>
     </div>
 
   </div>
 </section>
 
-<!-- O projektu -->
-<div class="about-section" id="projekt">
-
-  <div class="content-row">
-    <div class="text-box">
-      <div class="lang sl">
-        <h2>Kaj je <span class="brand">AEROVIS</span>?</h2>
-        <p><span class="brand">AEROVIS</span> je projekt, ki združuje tehnologijo, avtomobilizem in inovativno razmišljanje. Razvijava ga dva dijaka 3. letnika računalniške smeri na srednji tehniški šoli, z željo ustvariti nekaj drugačnega – namizni vetrni tunel za vizualizacijo aerodinamike avtomobilov.</p>
-      </div>
-      <div class="lang en">
-        <h2>What is <span class="brand">AEROVIS</span>?</h2>
-        <p><span class="brand">AEROVIS</span> is a project that combines technology, motorsport and innovative thinking. It is developed by two third-year computer science students at a technical high school, with the goal of creating something different – a desktop wind tunnel for visualizing the aerodynamics of cars.</p>
-      </div>
-    </div>
-    <div class="image-box"><div class="hover-image" data-v="2.0">
-      <img class="main-img" src="SLIKE/2.0/tri-cetrt.webp" style="object-position:100% 50%" width="1080" height="1440" loading="lazy" alt="AEROVIS 2.0 od spredaj">
-      <img class="hover-img" src="SLIKE/2.0/zadaj.webp" width="1080" height="1440" loading="lazy" alt="AEROVIS 2.0 od zadaj, z ventilatorjem v belem izpuhu">
-    </div></div>
-  </div>
-
-  <div class="content-row reverse">
-    <div class="text-box">
-      <div class="lang sl">
-        <h2>Tehnologija</h2>
-        <p>Celoten design in razvoj sva zasnovala sama. Pri projektu uporabljava M5Dial, ventilator s hitrostjo 3000 RPM ter DIY fog machine, ki omogoča prikaz gibanja zraka okoli avtomobilov. Na ta način lahko opazujemo aerodinamične lastnosti modelov in bolje razumemo vpliv pretoka zraka na vozilo.</p>
-      </div>
-      <div class="lang en">
-        <h2>Technology</h2>
-        <p>We designed and developed everything ourselves. The project uses an M5Dial, a fan running at 3000 RPM and a DIY fog machine that makes the movement of air around cars visible. This lets us observe the aerodynamic properties of models and better understand the effect of airflow on a vehicle.</p>
-      </div>
-    </div>
-    <div class="image-box"><div class="hover-image" data-v="1.0">
-      <img class="main-img" src="SLIKE/1.0/4.webp" width="1080" height="1438" loading="lazy" alt="AEROVIS 1.0 z vrtljivim gumbom M5Dial">
-      <img class="hover-img" src="SLIKE/1.0/3.webp" width="1080" height="1438" loading="lazy" alt="Celoten AEROVIS 1.0">
-    </div></div>
-  </div>
-
-  <div class="content-row">
-    <div class="text-box">
-      <div class="lang sl">
-        <h2>Samostojno učenje</h2>
-        <p>Velik del projekta temelji na samostojnem učenju. Modeliranje, načrtovanje in razvoj sistema sva se naučila sama skozi raziskovanje, testiranje in veliko praktičnega dela.</p>
-      </div>
-      <div class="lang en">
-        <h2>Self-taught development</h2>
-        <p>A large part of the project is based on self-taught learning. We learned modeling, design and system development on our own through research, testing and a lot of hands-on work.</p>
-      </div>
-    </div>
-    <div class="image-box"><div class="hover-image" data-v="2.0">
-      <img class="main-img" src="SLIKE/2.0/deli.webp" style="object-position:100% 50%" width="1080" height="1440" loading="lazy" alt="Razstavljen AEROVIS 2.0: črna mreža, lijak, komora, pokrov, izpuh, ventilator in podstavek">
-      <img class="hover-img" src="SLIKE/2.0/lijak.webp" width="1080" height="1440" loading="lazy" alt="Črna vstopna mreža AEROVIS 2.0">
-    </div></div>
-  </div>
-
-  <div class="content-row reverse">
-    <div class="text-box">
-      <div class="lang sl">
-        <h2>Prihodnost projekta</h2>
-        <p>Različica 2.0 bo dobila tudi senzor za vlago in temperaturo zraka.</p>
-        <p><span class="brand">AEROVIS</span> ni le fizični model vetrnega tunela. V prihodnosti želiva razviti tudi lastno aplikacijo, ki bo omogočala spremljanje dodatnih podatkov, kot so:</p>
-        <ul>
-          <li>hitrost zraka,</li>
-          <li>upor zraka,</li>
-          <li>ocenjena poraba goriva,</li>
-          <li>in druge aerodinamične informacije.</li>
-        </ul>
-      </div>
-      <div class="lang en">
-        <h2>The future of the project</h2>
-        <p>Version 2.0 will also get an air humidity and temperature sensor.</p>
-        <p><span class="brand">AEROVIS</span> is not just a physical wind tunnel model. In the future we also want to build our own app that tracks additional data, such as:</p>
-        <ul>
-          <li>air speed,</li>
-          <li>air drag,</li>
-          <li>estimated fuel consumption,</li>
-          <li>and other aerodynamic information.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="image-box"><div class="hover-image" data-v="2.0">
-      <img class="main-img" src="SLIKE/2.0/ventilator.webp" width="1080" height="1440" loading="lazy" alt="Izpuh AEROVIS 2.0 z 20-centimetrskim ventilatorjem">
-      <img class="hover-img" src="SLIKE/2.0/zgoraj.webp" width="1080" height="1440" loading="lazy" alt="AEROVIS 2.0 od zgoraj">
-    </div></div>
-  </div>
-
-  <div class="content-row">
-    <div class="text-box">
-      <div class="lang sl">
-        <h2>Povezava s simulacijo</h2>
-        <p>Razmišljava tudi o povezavi s simulatorji vožnje, kot je Assetto Corsa, kjer bi lahko simulacije in podatke prenesli v virtualno okolje ter tako še bolj realistično prikazali vpliv aerodinamike na vozilo.</p>
-      </div>
-      <div class="lang en">
-        <h2>Connection with simulation</h2>
-        <p>We are also considering a link with driving simulators such as Assetto Corsa, where simulations and data could be transferred into a virtual environment to show the effect of aerodynamics on a vehicle even more realistically.</p>
-      </div>
-    </div>
-    <div class="image-box"><div class="hover-image" data-v="2.0">
-      <img class="main-img" src="SLIKE/2.0/komora.webp" width="1080" height="1440" loading="lazy" alt="Ilustracija tokovnic okoli testnega telesa v komori AEROVIS 2.0">
-      <img class="hover-img" src="SLIKE/2.0/tok-pokoncno.webp" width="1080" height="1440" loading="lazy" alt="Ilustracija zraka, ki teče skozi AEROVIS 2.0">
-    </div></div>
-  </div>
-
-  <div class="content-row reverse">
-    <div class="text-box">
-      <div class="lang sl">
-        <h2>Najina vizija</h2>
-        <p><span class="brand">AEROVIS</span> predstavlja najino strast do tehnologije, programiranja in avtomobilizma ter dokaz, da lahko z idejo, znanjem in vztrajnostjo nastane nekaj res posebnega.</p>
-      </div>
-      <div class="lang en">
-        <h2>Our vision</h2>
-        <p><span class="brand">AEROVIS</span> represents our passion for technology, programming and motorsport, and proof that with an idea, knowledge and persistence something truly special can be created.</p>
-      </div>
-    </div>
-    <div class="image-box"><div class="hover-image" data-v="2.0">
-      <img class="main-img" src="SLIKE/2.0/napis.webp" width="1080" height="1440" loading="lazy" alt="Napis AEROVIS na podstavku različice 2.0">
-      <img class="hover-img" src="SLIKE/2.0/temna.webp" width="1080" height="1440" loading="lazy" alt="AEROVIS 2.0 na črnem ozadju">
-    </div></div>
-  </div>
-
-</div>
-
 <!-- Razvoj: od 1.0 do 2.0 -->
-<section class="evolution" id="razvoj">
-  <div class="evo-head">
-    <h2 class="lang sl">Od 1.0 do 2.0</h2>
-    <h2 class="lang en">From 1.0 to 2.0</h2>
-    <p class="lang sl">Prva različica je dokazala, da ideja deluje. Druga jo dela boljšo. Povleci in primerjaj.</p>
-    <p class="lang en">The first version proved the idea works. The second makes it better. Drag to compare.</p>
-  </div>
-
-  <div class="compare" id="compare">
+<section class="razdelek ovoj" id="razvoj">
+  <h2 class="naslov" data-pokazi><span class="lang sl">Od 1.0 do 2.0</span><span class="lang en">From 1.0 to 2.0</span></h2>
+  <p class="podnaslov" data-pokazi><span class="lang sl">Prva različica je dokazala, da ideja deluje. Druga jo dela boljšo. Povleci in primerjaj.</span><span class="lang en">The first version proved the idea works. The second makes it better. Drag to compare.</span></p>
+  <div class="compare" id="compare" data-odpri>
     <img src="SLIKE/2.0/primerjava.webp" width="1380" height="776" loading="lazy" alt="AEROVIS 2.0 od strani">
     <img class="compare-old" src="SLIKE/1.0/primerjava.webp" width="1500" height="844" loading="lazy" alt="AEROVIS 1.0 od strani">
     <span class="compare-tag old">1.0</span><span class="compare-tag new">2.0</span>
     <span class="compare-line" aria-hidden="true"></span>
     <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Primerjava 1.0 in 2.0 / Compare 1.0 and 2.0">
   </div>
-
   <div class="evo-cols">
-    <div>
+    <div data-pokazi>
       <h3>1.0</h3>
       <p class="lang sl">Delujoč prototip. Ventilator s 3000 RPM, krmiljenje z M5Dial in doma narejena naprava za meglo.</p>
       <p class="lang en">A working prototype. A 3000 RPM fan, M5Dial control and a home-built fog machine.</p>
     </div>
-    <div>
+    <div data-pokazi style="--z:.1s">
       <h3>2.0</h3>
       <p class="lang sl">Novo belo-črno ohišje v 3D-modelu. Večji lijak s črno mrežo, izpuh za 20-centimetrski ventilator, prozoren pokrov in ločen podstavek za elektroniko. Dodan bo še senzor za vlago in temperaturo.</p>
       <p class="lang en">A new black and white enclosure as a 3D model. A larger cone with a black grille, an exhaust for a 20 cm fan, a clear cover and a separate electronics base. A humidity and temperature sensor will be added.</p>
@@ -271,25 +278,49 @@
         <source src="video/aerovis-1.0.mp4" type="video/mp4">
       </video>
       <div class="film-text">
-        <h2 class="lang sl">1.0 v akciji</h2>
-        <h2 class="lang en">1.0 in action</h2>
+        <h2><span class="lang sl">1.0 v akciji</span><span class="lang en">1.0 in action</span></h2>
         <button class="film-btn" id="filmBtn" type="button" aria-label="Predvajaj ali ustavi video / Play or pause video"><i></i></button>
       </div>
     </div>
   </div>
 </section>
 
+<!-- Vizija -->
+<section class="vizija">
+  <img src="SLIKE/2.0/komora-tok.webp" width="1920" height="1080" alt="" loading="lazy">
+  <div data-pokazi>
+    <div class="lang sl"><h2>Najina vizija</h2><p>AEROVIS predstavlja najino strast do tehnologije, programiranja in avtomobilizma ter dokaz, da lahko z idejo, znanjem in vztrajnostjo nastane nekaj res posebnega.</p></div>
+    <div class="lang en"><h2>Our vision</h2><p>AEROVIS represents our passion for technology, programming and motorsport, and proof that with an idea, knowledge and persistence something truly special can be created.</p></div>
+  </div>
+</section>
+
 </main>
 
-<footer>
-  <div class="footer-left">
-    <p class="footer-brand">AEROVIS</p>
-    <p class="lang sl">Kjer zrak postane viden.</p>
-    <p class="lang en">Where air becomes visible.</p>
+<footer class="noga">
+  <div class="noga-stolpci">
+    <div>
+      <h2>Aerovis 2.0</h2>
+      <ul>
+        <li><a href="#video-2">Video</a></li>
+        <li><a href="#stage"><span class="lang sl">3D-model</span><span class="lang en">3D model</span></a></li>
+        <li><a href="#deli"><span class="lang sl">Deli</span><span class="lang en">Parts</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2><span class="lang sl">Projekt</span><span class="lang en">Project</span></h2>
+      <ul>
+        <li><a href="#projekt"><span class="lang sl">O projektu</span><span class="lang en">About</span></a></li>
+        <li><a href="#razvoj"><span class="lang sl">Razvoj</span><span class="lang en">Evolution</span></a></li>
+        <li><a href="#film"><span class="lang sl">1.0 v akciji</span><span class="lang en">1.0 in action</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2><span class="lang sl">Povezave</span><span class="lang en">Links</span></h2>
+      <ul><li><a href="https://github.com/blazkrzisnik/aerovis-website">GitHub</a></li></ul>
+    </div>
   </div>
-  <div class="links">
-    <a href="https://github.com/blazkrzisnik/aerovis-website">GitHub</a>
-  </div>
+  <p class="rek"><span class="lang sl">Kjer zrak postane viden.</span><span class="lang en">Where air becomes visible.</span></p>
+  <small><span class="lang sl">Model avta na slikah in v videu 2.0: »Car Concept«, Eric Chadwick / DGG, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, prebarvan.</span><span class="lang en">Car model in the 2.0 images and video: “Car Concept”, Eric Chadwick / DGG, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, recoloured.</span></small>
 </footer>
 
 <script src="js/site.js" defer></script>

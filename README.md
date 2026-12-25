@@ -7,6 +7,10 @@ Statična stran, brez posebnega strežnika. Ob potisku na `master` jo objavi Ver
 - `model/aerovis-2.glb` – sestavljen 3D-model iz Fusionovega sestava »asembly aerovis«; lijak in pokrov sta iz datotek STL »aerovis 3.0«, ventilator je ilustracija, črna vstopna mreža pa nastane v `src/scene.js`
 - `SLIKE/2.0` – renderji različice 2.0, `SLIKE/1.0` – pomanjšane slike različice 1.0
 - `video/aerovis-1.0.mp4` – prva različica v akciji
+- `video/aerovis-2.0.mp4` – promo video različice 2.0 (3D-prikaz)
+- Model avta v promo videu in na slikah iz njega: »Car Concept«, Eric Chadwick / DGG, CC BY 4.0, prebarvan. Navedba mora ostati na strani.
+- `fonts/` – Literata, CMU Serif in Jost (SIL OFL) ter Ethnocentric za napis AEROVIS
+- Barve za svetlo in temno temo so na vrhu `style.css`
 
 Po spremembi `src/scene.js`:
 
